@@ -17,6 +17,7 @@ suppressPackageStartupMessages({
   library(scales)
   library(lme4)
   library(emmeans)
+  library(writexl)
 })
 
 options(dplyr.summarise.inform = FALSE, width = 140)
@@ -29,8 +30,9 @@ if (!dir.exists(DATA_DIR)) {
 }
 OUT_DIR <- file.path("..", "output")
 TAB_DIR <- file.path(OUT_DIR, "tables")
+FIG_DIR <- file.path(OUT_DIR, "figures")
 RDS_DIR <- file.path(OUT_DIR, "rds")
-for (d in c(TAB_DIR, RDS_DIR)) dir.create(d, recursive = TRUE, showWarnings = FALSE)
+for (d in c(TAB_DIR, FIG_DIR, RDS_DIR)) dir.create(d, recursive = TRUE, showWarnings = FALSE)
 
 # ---------------------------------------------------------------- costanti
 MODELS   <- c("SCHNIDER", "ELEVELD")
@@ -96,6 +98,19 @@ DERIVATION_STUDIES <- list(SCHNIDER = "SCH",
 # Simulazioni aggiuntive prodotte da python/simulazioni_aggiuntive.py
 SIM_DIR <- file.path("..", "output", "sim")
 
+# Modello PD (BIS) di Eleveld 2018 — vedi 09_emax_bis.R
+PD <- list(
+  E0        = 93,
+  CE50_REF  = 3.08,      # µg/mL a 35 anni
+  CE50_AGE  = -0.00635,  # per anno
+  # Eleveld 2018, Tabella 3: Q9 = 1.89 per Ce < Ce50, Q4 = 1.47 per Ce > Ce50 (verificato)
+  GAMMA_LOW  = 1.89,     # Ce <  Ce50
+  GAMMA_HIGH = 1.47,     # Ce >= Ce50
+  OMEGA2_CE50 = 0.242,   # varianza inter-individuale (log-normale) di Ce50
+  N_MC = 1000            # campioni Monte Carlo di Ce50 per soggetto
+)
+BIS_DELTA_THR <- c(5, 10)
+
 set.seed(20261111)
 
 # ---------------------------------------------------------------- tema grafico
@@ -127,6 +142,16 @@ fmt_p <- function(p) ifelse(is.na(p), NA_character_,
 save_table <- function(x, name) {
   write_csv(x, file.path(TAB_DIR, paste0(name, ".csv")), na = "")
   invisible(x)
+}
+save_xlsx <- function(sheets, name) {
+  write_xlsx(sheets, file.path(TAB_DIR, paste0(name, ".xlsx")))
+}
+save_fig <- function(plot, name, width = 180, height = 120) {
+  ggsave(file.path(FIG_DIR, paste0(name, ".png")), plot, width = width, height = height,
+         units = "mm", dpi = 300)
+  ggsave(file.path(FIG_DIR, paste0(name, ".pdf")), plot, width = width, height = height,
+         units = "mm")
+  invisible(plot)
 }
 load_rds <- function(name) readRDS(file.path(RDS_DIR, paste0(name, ".rds")))
 save_rds <- function(x, name) saveRDS(x, file.path(RDS_DIR, paste0(name, ".rds")))

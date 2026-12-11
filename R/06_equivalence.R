@@ -48,4 +48,5 @@ pretty <- eq |>
   select(stratum, Model, metric, Formula, Reference, n, `HL [90% CI]`, Margin, p_TOST, equivalent)
 
 save_table(pretty, "06_T16_equivalence")
+save_xlsx(list(T16_equivalence = pretty), "06_equivalence")
 print(pretty |> filter(metric == "MDAPE"), n = Inf)

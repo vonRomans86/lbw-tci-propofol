@@ -95,5 +95,7 @@ save_table(lrt_tab, "05_T12_lrt")
 save_table(ctr_tab, "05_T13_contrasts")
 save_table(ctr_bmi, "05_T14_contrasts_by_bmi")
 save_table(spear, "05_T15_spearman_dlbm")
+save_xlsx(list(T12_LRT = lrt_tab, T13_contrasts = ctr_tab, T14_contrasts_by_BMI = ctr_bmi,
+               T15_Spearman_dLBM = spear), "05_mixed_models")
 
 print(lrt_tab, n = Inf)

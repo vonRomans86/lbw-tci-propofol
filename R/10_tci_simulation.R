@@ -79,5 +79,24 @@ t27 <- virt |>
 save_table(t25, "10_T25_tci_subjects")
 save_table(t26, "10_T26_tci_paired_differences")
 save_table(t27, "10_T27_tci_virtual")
+save_xlsx(list(T25_TCI_subjects = t25, T26_TCI_differences = t26, T27_TCI_virtual = t27),
+          "10_tci_simulation")
+
+f14 <- ggplot(virt, aes(BMI, MAINT_50_60_mg_kg_h, colour = Formula)) +
+  geom_line(linewidth = .8) +
+  scale_colour_manual(values = FORMULA_COL) +
+  facet_grid(Model ~ Sex) +
+  labs(x = "BMI (kg/m²)", y = "Maintenance rate at 50-60 min (mg/kg/h)", colour = NULL,
+       caption = "Effect-site TCI, target 3 µg/mL. Rate per kg of total body weight.")
+save_fig(f14, "F14_tci_maintenance_vs_bmi", width = 180, height = 130)
+
+f15 <- ggplot(virt, aes(BMI, BIS_TRUE_60, colour = Formula)) +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 40, ymax = 60, fill = "grey92") +
+  geom_line(linewidth = .8) +
+  scale_colour_manual(values = FORMULA_COL) +
+  facet_grid(Model ~ Sex) +
+  labs(x = "BMI (kg/m²)", y = "Predicted BIS at 60 min in the 'true' patient", colour = NULL,
+       caption = "Pump: model × equation shown; patient: Eleveld model with Al-Sallami FFM. Grey band: BIS 40-60.")
+save_fig(f15, "F15_tci_true_bis_vs_bmi", width = 180, height = 130)
 
 print(t27 |> filter(Sex == "Women (162 cm, 40 y)"), n = Inf)

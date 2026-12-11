@@ -45,6 +45,8 @@ save_rds(list(global = global, pairwise = pairwise, acceptability = accept), "pr
 save_table(pretty_global, "04_T9_friedman")
 save_table(pretty_pair, "04_T10_wilcoxon_vs_reference")
 save_table(pretty_acc, "04_T11_cochran_mcnemar")
+save_xlsx(list(T9_Friedman = pretty_global, T10_Wilcoxon_HL = pretty_pair,
+               T11_Cochran_McNemar = pretty_acc), "04_primary_tests")
 
 cat("\nFriedman, tutti i soggetti:\n")
 print(pretty_global |> filter(stratum == "All"), n = Inf)

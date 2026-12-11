@@ -24,14 +24,5 @@ To use a different location: `./run_all.sh /path/to/opentci_folder`.
 
 ## `derived/` — analysis dataset (generated)
 
-Built by `python/unisci_dataset.py` and checked against `SHA256SUMS_derived.txt`. Column names are in Italian.
-
-| File | One row per | Key columns |
-|---|---|---|
-| `studi.csv` | study | `STUDIO` (code), population, reference, co-administered drugs |
-| `soggetti.csv` | subject | `ID_SOGGETTO` (e.g. `SCH-07`, links all files), `ETA_anni` (age), `PESO_kg` (weight), `ALTEZZA_cm` (height), `SESSO` (M/F), `BMI_kg_m2`, `OPPIOIDE` (co-administered opioid 0/1), `COVARIATA_ELEVELD` (Eleveld co-medication covariate), `LBW_<EQUATION>_kg` (lean body mass by each of the five equations) |
-| `dosi.csv` | propofol infusion | `OCCASIONE` (session), `INIZIO_min` (start), `DOSE_mg`, `VELOCITA_mg_min` (rate), `DURATA_min` (duration). Boluses are short constant-rate infusions |
-| `concentrazioni.csv` | arterial sample | `TEMPO_min` (time from the start of the session), `CP_OSS_ug_mL` (measured Cp), `CP_CORRETTA` (1 = corrected value), `CP_<MODEL>_<EQUATION>` / `CE_<MODEL>_<EQUATION>` (predicted Cp/Ce, µg/mL) |
-
-Units: minutes, mg, mg/min, µg/mL. Only Schnider 1998 has two sessions per subject, and time restarts at 0 in each session.
-One transcription error in the source files is corrected: GEP-13 at 120 min, recorded as 266 µg/mL and corrected to 2.66 (adjacent samples 2.37 and 2.92). Sensitivity analysis SA3 excludes this value.
+Built by `python/unisci_dataset.py` and checked against `SHA256SUMS_derived.txt`:
+`studi.csv` (studies), `soggetti.csv` (subjects, covariates, LBM/FFM by equation), `dosi.csv` (doses), `concentrazioni.csv` (measured Cp, predicted Cp/Ce for each model × equation), `eventi_nonmem.csv` (NONMEM-style event file), and `propofol_arterioso.xlsx` (the same tables in one workbook).
