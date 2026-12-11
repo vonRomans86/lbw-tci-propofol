@@ -56,7 +56,5 @@ save_table(t5, "03_T5_varvel_population")
 save_table(t6, "03_T6_varvel_by_bmi")
 save_table(t7, "03_T7_varvel_by_time")
 save_table(t8, "03_T8_acceptability")
-save_xlsx(list(T5_population = t5, T6_by_BMI = t6, T7_by_time = t7, T8_acceptability = t8),
-          "03_varvel")
 
 print(t5 |> select(Model, Formula, MDPE, MDAPE, wobble, `divergence (%/h)`), n = Inf)

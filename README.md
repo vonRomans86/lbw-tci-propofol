@@ -23,7 +23,7 @@ and package versions are pinned.
 | 2. Build the analysis dataset (5 LBM/FFM equations; Schnider and Eleveld Cp/Ce predictions from the actual dosing histories) | `python/unisci_dataset.py` (uses `python/modelli.py`) | `data/derived/*.csv` |
 | 3. Check the analysis dataset | `data/SHA256SUMS_derived.txt` | — |
 | 4. Additional simulations (re-centred Schnider covariate; effect-site TCI scenario, real and virtual subjects) | `python/simulazioni_aggiuntive.py` | `output/sim/*.csv` |
-| 5. Statistical analysis | `R/run_all.R` → `R/01_…` to `R/12_…` | `output/tables`, `output/figures`, `output/manuscript_figures` |
+| 5. Statistical analysis | `R/run_all.R` → `R/01_…` to `R/12_…` | `output/tables` (CSV), `output/manuscript_figures` (JPEG) |
 
 ## How to reproduce
 
@@ -50,14 +50,13 @@ The script stops at the first problem: a missing or altered source file, a datas
 | Mixed-effects models, equation × BMI interaction | `R/05_mixed_models.R` |
 | Equivalence (TOST, ±5 MDAPE points) | `R/06_equivalence.R` |
 | Sensitivity analyses | `R/07_sensitivity.R` |
-| BIS / Emax secondary analysis | `R/09_emax_bis.R` |
 | Simulated TCI scenario | `R/10_tci_simulation.R` |
 
 Shared constants (reference equations, Varvel limits, equivalence margin, PD parameters, random seed `20261111`) and helper functions are in `R/00_setup.R`. Code comments are in Italian; variable names follow the Italian column names of the dataset (`SOGGETTO` = subject, `PESO` = weight, `ALTEZZA` = height, `SESSO` = sex, `ETA` = age, `DOSI` = doses, `CONCENTRAZIONI` = concentrations).
 
 ## Software versions used
 
-Python 3.14 with numpy 2.4.4, pandas 3.0.2, scipy 1.17.1 and openpyxl 3.1.5, pinned in `uv.lock`.
+Python 3.14 with numpy 2.4.4, pandas 3.0.2 and scipy 1.17.1, pinned in `uv.lock`.
 
 R 4.6.0 (aarch64-apple-darwin):
 
@@ -74,7 +73,6 @@ R 4.6.0 (aarch64-apple-darwin):
 | scales | 1.4.0 |
 | lme4 | 2.0.1 |
 | emmeans | 2.0.3 |
-| writexl | 2.0.1 |
 | ragg | 1.5.2 |
 | tibble | 3.3.1 |
 

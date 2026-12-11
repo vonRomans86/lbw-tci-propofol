@@ -106,8 +106,5 @@ s5_bmi_pretty <- if (nrow(s5_bmi)) s5_bmi |>
   select(stratum, Formula, n, `HL [95% CI]`, p_holm) else tibble()
 save_table(s5_bmi_pretty, "07_T19b_recentred_schnider_by_bmi")
 save_table(s5_pop, "07_T19c_recentred_schnider_varvel")
-save_xlsx(list(T17_Friedman = global, T18_pairwise = pairwise, T19_LOSO = loso,
-               T19b_S5_by_BMI = s5_bmi_pretty, T19c_S5_Varvel = s5_pop, S5_centres = centers),
-          "07_sensitivity")
 print(global |> filter(!str_starts(analysis, "S4")), n = Inf)
 print(loso, n = Inf)
