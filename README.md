@@ -1,5 +1,7 @@
 # Lean body mass equations and propofol TCI: analysis code
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25090347.svg)](https://doi.org/10.5281/zenodo.25090347)
+
 Code for the manuscript:
 
 > **Does the lean body mass equation matter? A comparative evaluation of the Schnider and Eleveld propofol models against measured arterial concentrations.**
@@ -7,7 +9,7 @@ Code for the manuscript:
 
 **Code author:** Antonio Romanelli ([ORCID 0000-0002-6895-6485](https://orcid.org/0000-0002-6895-6485)), Department of Anesthesia and Intensive Care, AOU "San Giovanni di Dio e Ruggi d'Aragona", Salerno, Italy.
 
-**Archived version:** see the Zenodo DOI badge/record linked from the GitHub release (please cite that DOI, see `CITATION.cff`).
+**Archived version:** Zenodo, doi: [10.5281/zenodo.25090348](https://doi.org/10.5281/zenodo.25090348) (v1.0.0, the exact code used for the manuscript). The DOI [10.5281/zenodo.25090347](https://doi.org/10.5281/zenodo.25090347) always resolves to the latest version.
 
 The full pipeline goes from the public Open TCI source files to every table and figure in the
 manuscript and the supplementary material. It is checked with SHA-256 checksums at each data step,

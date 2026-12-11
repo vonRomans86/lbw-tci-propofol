@@ -4,6 +4,8 @@ title: "Lean body mass equations and propofol TCI (Schnider and Eleveld models):
 version: 1.0.0
 date-released: 2026-12-11
 license: MIT
+doi: 10.5281/zenodo.25090348
+repository-code: "https://github.com/vonRomans86/lbw-tci-propofol"
 authors:
   - family-names: "Romanelli"
     given-names: "Antonio"
