@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it using the metadata below, and cite the associated article."
+title: "Lean body mass equations and propofol TCI (Schnider and Eleveld models): analysis code"
+version: 1.0.0
+date-released: 2026-12-11
+license: MIT
+authors:
+  - family-names: "Romanelli"
+    given-names: "Antonio"
+    orcid: "https://orcid.org/0000-0002-6895-6485"
+    affiliation: "Department of Anesthesia and Intensive Care, AOU 'San Giovanni di Dio e Ruggi d'Aragona', Salerno, Italy"
+keywords: [propofol, target-controlled infusion, pharmacokinetics, lean body mass, obesity, Schnider model, Eleveld model]

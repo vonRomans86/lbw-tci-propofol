@@ -1,0 +1,14 @@
+# Open TCI source data are not redistributed here (see data/README.md)
+data/raw/*
+!data/raw/.gitkeep
+data/derived/*
+!data/derived/.gitkeep
+# Generated results
+output/
+.venv/
+__pycache__/
+.Rhistory
+.RData
+.Rproj.user/
+Rplots.pdf
+.DS_Store

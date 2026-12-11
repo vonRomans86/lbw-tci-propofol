@@ -1,0 +1,23 @@
+{
+  "title": "Lean body mass equations and propofol TCI (Schnider and Eleveld models): analysis code",
+  "upload_type": "software",
+  "description": "Code to rebuild the analysis dataset from the Open TCI propofol arterial datasets, run the PK-PD simulations, and reproduce every table and figure of the article 'Does the lean body mass equation matter? A comparative evaluation of the Schnider and Eleveld propofol models against measured arterial concentrations'. Each data step is checked with SHA-256 checksums and package versions are pinned.",
+  "creators": [
+    {
+      "name": "Romanelli, Antonio",
+      "affiliation": "Department of Anesthesia and Intensive Care, AOU \"San Giovanni di Dio e Ruggi d'Aragona\", Salerno, Italy",
+      "orcid": "0000-0002-6895-6485"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "propofol",
+    "target-controlled infusion",
+    "pharmacokinetics",
+    "lean body mass",
+    "obesity",
+    "Schnider model",
+    "Eleveld model"
+  ],
+  "access_right": "open"
+}

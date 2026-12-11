@@ -1,0 +1,14 @@
+[project]
+name = "lbw-tci-propofol"
+version = "1.0.0"
+description = "Dataset construction and PK-PD simulations for: Does the lean body mass equation matter? (Schnider and Eleveld propofol models)"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy==2.4.4",
+    "pandas==3.0.2",
+    "scipy==1.17.1",
+    "openpyxl==3.1.5",
+]
+
+[tool.uv]
+package = false
